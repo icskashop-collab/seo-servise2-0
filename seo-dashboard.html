@@ -1,0 +1,312 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SEO-сетка — структура, услуги, модели и gap к рынку</title>
+<style>
+:root{--bg:#f4f6fa;--card:#fff;--bd:#e3e9f2;--bd2:#eef1f6;--ink:#1d2733;--mut:#68788c;--blue:#305496;--blue2:#4a7bd0;--green:#2e7d52;--greenbg:#e7f4ec;--orange:#b35c1e;--redbg:#fbe9e7;--red:#c0392b;--track:#eef1f6}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;font-size:14px;line-height:1.45}
+.wrap{max-width:1400px;margin:0 auto;padding:22px 20px 60px}
+h1{font-size:23px;margin:0 0 4px;font-weight:700}
+.sub{color:var(--mut);font-size:13px;margin:0 0 16px}.sub b{color:var(--ink)}
+h3{font-size:14px;margin:0 0 12px;font-weight:700}h4{font-size:13.5px;margin:0 0 6px;font-weight:700;color:var(--blue)}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:18px;border-bottom:1px solid var(--bd);padding-bottom:2px}
+.tab{padding:9px 15px;border:1px solid transparent;border-bottom:none;border-radius:9px 9px 0 0;cursor:pointer;color:var(--mut);font-size:13.5px;font-weight:600}
+.tab:hover{color:var(--blue)}.tab.on{background:var(--card);border-color:var(--bd);color:var(--blue)}
+.section{display:none}.section.on{display:block}
+.kpis{display:grid;grid-template-columns:repeat(6,1fr);gap:12px;margin-bottom:18px}
+.kpi{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:13px 15px}
+.kpi .v{font-size:22px;font-weight:700;color:var(--blue)}.kpi .v.g{color:var(--green)}.kpi .l{color:var(--mut);font-size:11.5px;margin-top:2px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:18px}
+.grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px;margin-bottom:14px}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:16px 18px}.card.full{grid-column:1/-1}
+.bar{display:grid;grid-template-columns:160px 1fr 60px;align-items:center;gap:10px;margin:6px 0}
+.bar .lbl{font-size:12.5px;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bar .trk{background:var(--track);border-radius:6px;height:16px;overflow:hidden}
+.bar .fil{height:100%;border-radius:6px;background:linear-gradient(90deg,var(--blue2),var(--blue))}
+.bar .fil.g{background:linear-gradient(90deg,#58b07e,var(--green))}.bar .fil.o{background:linear-gradient(90deg,#e0944f,var(--orange))}
+.bar .vl{font-size:12px;color:var(--mut);text-align:right}
+.legend{font-size:11.5px;color:var(--mut);margin-top:10px;display:flex;gap:14px;flex-wrap:wrap}
+.dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:4px;vertical-align:middle}
+.flt{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:2px 0 12px}
+.flt select,.flt input{font:inherit;font-size:13px;padding:6px 9px;border:1px solid var(--bd);border-radius:8px;background:#fff;color:var(--ink);max-width:220px}
+.flt .ghost{background:#fff;border:1px solid var(--bd);border-radius:8px;padding:6px 11px;cursor:pointer;color:var(--blue);font-size:13px}
+.flt .ghost:hover{background:#f4f8ff}.flt .sp{flex:1}
+.flt .dl{background:var(--blue);color:#fff;border:none;border-radius:8px;padding:7px 14px;cursor:pointer;font-size:13px;font-weight:600}
+.flt .dl:hover{background:#27457e}
+.tbl-wrap{overflow:auto;border:1px solid var(--bd);border-radius:10px;max-height:660px}
+table{border-collapse:collapse;width:100%;font-size:12px}
+th,td{padding:8px 10px;border-bottom:1px solid var(--bd2);text-align:left;white-space:nowrap;vertical-align:top}
+th{background:#f7f9fc;color:var(--mut);font-weight:600;position:sticky;top:0;cursor:pointer;z-index:1}
+th:hover{color:var(--blue)}td.wrap,th.wrap{white-space:normal;min-width:200px}tr:hover td{background:#f9fbff}
+.tag{display:inline-block;font-size:11px;padding:2px 8px;border-radius:20px;font-weight:600}
+.tag.gap{background:var(--greenbg);color:var(--green)}.tag.mid{background:#fff4e0;color:var(--orange)}
+.tag.no{background:var(--redbg);color:var(--red)}.tag.yes{background:#eef4ff;color:var(--blue)}
+.mono{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:11px;color:var(--blue)}
+.pg{display:flex;gap:8px;align-items:center;justify-content:flex-end;margin-top:10px;color:var(--mut);font-size:12px}
+.pg button{border:1px solid var(--bd);background:#fff;border-radius:7px;padding:4px 10px;cursor:pointer;color:var(--blue)}.pg button:disabled{opacity:.4;cursor:default}
+.foot{color:var(--mut);font-size:12px;margin-top:18px;border-top:1px solid var(--bd);padding-top:12px}
+.cnt{color:var(--mut);font-size:12px;margin:8px 2px}
+.arg{margin:0 0 10px}.arg b{color:var(--blue)}.why{color:var(--mut);font-size:12.5px;margin:3px 0 0}
+ul.clean{margin:6px 0 0;padding-left:18px}ul.clean li{margin:4px 0}
+.note{background:#f4f8ff;border:1px solid #d9e6fb;border-radius:9px;padding:10px 13px;font-size:12.5px;color:#2a4b73;margin:10px 0}
+.ped{background:#f7faf8;border:1px solid #d8eadf;border-radius:9px;padding:10px 13px;font-size:12px;margin:8px 0}
+.ped code{background:#eef4ff;border-radius:4px;padding:1px 5px;color:var(--blue);font-size:11.5px}
+@media(max-width:980px){.kpis{grid-template-columns:repeat(3,1fr)}.grid,.grid3{grid-template-columns:1fr}.bar{grid-template-columns:120px 1fr 46px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>SEO-сетка сервисных центров — структура, услуги, модели и gap к рынку</h1>
+  <p class="sub">Шаблонная CMS (MODX / LeadGen.CMS) · оси <b>Бренд × Модель × Услуга × Город</b> · конкурентный анализ <b>20 сайтов-конкурентов</b> · модели Apple/Samsung/Honor — реальные · обновлено 09.06.2026</p>
+  <div class="tabs" id="tabs">
+    <div class="tab on" data-s="overview">Обзор</div>
+    <div class="tab" data-s="plain">📖 Простыми словами</div>
+    <div class="tab" data-s="beta">Контент-план (услуги) Beta</div>
+    <div class="tab" data-s="cats">SEO категории</div>
+    <div class="tab" data-s="structure">Структура и шаблоны</div>
+    <div class="tab" data-s="modx">MODX</div>
+    <div class="tab" data-s="ext">Расширения MODX для SEO</div>
+    <div class="tab" data-s="meeting">Совещание / система</div>
+  </div>
+  <div class="section on" id="s_overview">
+    <div class="kpis" id="kpis"></div>
+    <div class="grid">
+      <div class="card"><h3>Целевые бренды — покрытие у конкурентов</h3><div id="c_brands"></div>
+        <div class="legend"><span><span class="dot" style="background:#2e7d52"></span>GAP — нет у конкурентов</span><span><span class="dot" style="background:#305496"></span>есть у конкурентов</span></div></div>
+      <div class="card"><h3>GAP по типам техники (нет у конкурентов)</h3><div id="c_gaptypes"></div>
+        <div class="legend">Зелёное = категории, которых у конкуренты нет вообще — точки роста.</div></div>
+      <div class="card"><h3>Направления рынка (бенчмарк, стр.)</h3><div id="c_dir"></div></div>
+      <div class="card"><h3>Услуги — ядро семантики (частотность у конкурентов)</h3><div id="c_serv"></div></div>
+    </div>
+    <div class="card full"><h3>Что реально есть у конкурентов (локальный парс)</h3>
+      <div class="why" style="font-size:13px;line-height:1.6">Телефоны (Apple, Samsung — 86 моделей, Honor — 54, Huawei, Xiaomi, Sony, Asus, Lenovo, HTC, Nokia, Oppo, Realme, Meizu, Motorola, OnePlus, Philips, Blackview), ноутбуки (Acer, Asus, Dell, HP, Huawei, Lenovo, MSI, Samsung), планшеты (Acer, Asus, Huawei, Lenovo, LG, Nokia, Samsung, Sony, Xiaomi), Apple целиком (iPhone, iMac, MacBook, iPad, Watch — 147 моделей), компьютеры, приставки, колонки, джойстики.
+      <b style="color:#c0392b">Нет вообще:</b> фото (Canon, Nikon), бытовая (Dyson, Bork), дроны (DJI, Autel), а также как категорий — ТВ, мониторы, видеокарты, принтеры, моноблоки (кроме Apple). Это приоритет сетки.</div></div>
+  </div>
+  <div class="section" id="s_plain">
+    <div class="note" style="font-size:14px;line-height:1.6"><b>Если коротко:</b> мы делаем много отдельных страниц сайта — по одной под каждый узкий запрос людей в поиске («замена экрана iPhone 15 в Москве»). Чем больше таких точных страниц, тем больше бесплатных посетителей приходит из Яндекса и Google. Эта вкладка объясняет всё простыми словами.</div>
+    <div class="grid">
+      <div class="card"><h4>🎯 Что мы вообще делаем</h4>
+        <div class="why" style="font-size:13px;line-height:1.6">Люди в поиске пишут конкретно: не «ремонт», а «замена аккумулятора на MacBook Pro 16». Если есть отдельная страница ровно под этот запрос — мы оказываемся в выдаче и получаем клиента <b>бесплатно</b> (без рекламы). Цель — закрыть страницами как можно больше таких точных запросов.</div></div>
+      <div class="card"><h4>🏭 Откуда столько страниц</h4>
+        <div class="why" style="font-size:13px;line-height:1.6">Вручную тысячи страниц не сделать. Берём один <b>шаблон</b> (макет) и <b>таблицы данных</b> (бренды, модели, услуги, города) — программа сама собирает из них тысячи готовых страниц. Это и есть «сетка сайтов»: как печать одной формой множества страниц с разными надписями.</div></div>
+      <div class="card"><h4>🧩 Что значит «Бренд × Модель × Услуга × Город»</h4>
+        <div class="why" style="font-size:13px;line-height:1.6">Каждая страница = четыре кусочка: <b>Бренд</b> (Apple) + <b>Модель</b> (iPhone 15) + <b>Услуга</b> (замена экрана) + <b>Город</b> (Москва). Получается заголовок «Замена экрана iPhone 15 в Москве». Перемножая списки, получаем десятки тысяч страниц.</div></div>
+      <div class="card"><h4>🔎 Конкуренты и «пустые ниши» (gap)</h4>
+        <div class="why" style="font-size:13px;line-height:1.6">Мы посмотрели, что делают 20 сильных конкурентов, и нашли, чего у них <b>нет</b>: ремонт фото (Canon, Nikon), бытовой техники (Dyson, Bork), дронов (DJI, Autel), а также ТВ, мониторов, видеокарт. Там конкуренции мало — туда идём первыми, проще выйти в топ. Это «GAP» — зелёные метки в дашборде.</div></div>
+      <div class="card"><h4>🏷️ Title, Description и SEO-текст</h4>
+        <div class="why" style="font-size:13px;line-height:1.6"><b>Title</b> — синий заголовок страницы в результатах поиска (на него кликают).<br><b>Description</b> — серая подпись под ним.<br><b>SEO-текст</b> — абзац на самой странице, объясняющий услугу. В дашборде эти три поля заранее заготовлены для каждой страницы.</div></div>
+      <div class="card"><h4>🛠️ Зачем MODX (это «конструктор»)</h4>
+        <div class="why" style="font-size:13px;line-height:1.6">MODX (и ваша LeadGen.CMS) — движок-конструктор. Один шаблон + таблица данных = тысячи страниц. Поменяли что-то в одном месте (телефон, акцию) — изменилось сразу везде. Не нужно править тысячи страниц руками.</div></div>
+    </div>
+    <div class="card full"><h4>🗂️ Где что в дашборде</h4>
+      <ul class="clean" style="font-size:13px;line-height:1.7">
+        <li><b>Обзор</b> — цифры и графики: сколько брендов, где у конкурентов «дыры», какие услуги популярны.</li>
+        <li><b>Контент-план (услуги) Beta</b> — готовый список страниц <b>с городом Москва</b> (адрес, заголовок, описание, текст). Рабочий план «что создавать».</li>
+        <li><b>SEO категории</b> — то же, но <b>без города</b>.</li>
+        <li><b>Структура и шаблоны</b> — типы страниц и формулы адресов/заголовков.</li>
+        <li><b>Почему MODX</b> — почему движок-конструктор удобен для сетки.</li>
+        <li><b>Совещание / система</b> — разбор вашей системы LeadGen.CMS по записям.</li>
+      </ul></div>
+    <div class="card full"><h4>✅ Как этим пользоваться</h4>
+      <ul class="clean" style="font-size:13px;line-height:1.7">
+        <li>Откройте «Контент-план Beta» или «SEO категории».</li>
+        <li>Сверху фильтры: выберите бренд, модель, услугу или «Приоритет: GAP», чтобы увидеть самые выгодные страницы (где конкурентов нет).</li>
+        <li>Нажмите <b>«⬇ Скачать таблицу (CSV)»</b> — получите файл с адресами, заголовками, описаниями и текстами для работы или загрузки в систему.</li>
+        <li>Начинайте с зелёных (GAP) строк и города Москва, потом расширяйте.</li>
+      </ul></div>
+    <div class="card full"><h4>📚 Мини-словарь (по-простому)</h4>
+      <div class="grid3" style="margin-top:6px">
+        <div class="why" style="font-size:12.5px"><b>SEO</b> — бесплатное продвижение в поиске, без рекламы.</div>
+        <div class="why" style="font-size:12.5px"><b>Сетка сайтов</b> — много страниц из одного шаблона и таблиц данных.</div>
+        <div class="why" style="font-size:12.5px"><b>Шаблон</b> — макет страницы, в который подставляются данные.</div>
+        <div class="why" style="font-size:12.5px"><b>Переменная</b> — «дырка» в шаблоне для бренда/модели/города.</div>
+        <div class="why" style="font-size:12.5px"><b>URL / ЧПУ</b> — понятный адрес страницы (/remont-apple/iphone-15/...).</div>
+        <div class="why" style="font-size:12.5px"><b>GAP</b> — то, чего у конкурентов нет; свободная ниша.</div>
+        <div class="why" style="font-size:12.5px"><b>Интент</b> — что человек реально хочет (купить, починить, узнать).</div>
+        <div class="why" style="font-size:12.5px"><b>Дубли</b> — одинаковые страницы; поиск их не любит, тексты делаем разными.</div>
+        <div class="why" style="font-size:12.5px"><b>Перелинковка</b> — ссылки между своими страницами для индексации.</div>
+      </div></div>
+  </div>
+
+  <div class="section" id="s_beta">
+    <div class="card full">
+      <h3>Контент-план (услуги) Beta — с городом (Москва)</h3>
+      <div class="note">URL и тексты с гео-привязкой к <b>Москве</b>: <span class="mono">/remont-{бренд}/{модель}/{услуга}/moskva</span>. Модель в URL — как у лидеров рынка. Колонки Title, Description и SEO-текст.</div>
+      <div class="flt">
+        <select id="b_prio"></select><select id="b_brand"></select><select id="b_model"></select><select id="b_type"></select><select id="b_serv"></select><select id="b_ped"></select>
+        <input id="b_q" placeholder="поиск…" style="min-width:140px"><button class="ghost" id="b_reset">Сброс</button>
+        <span class="sp"></span><button class="dl" id="b_csv">⬇ Скачать таблицу (CSV)</button>
+      </div>
+      <div class="cnt" id="b_cnt"></div>
+      <div class="tbl-wrap"><table id="b_tbl"><thead><tr>
+        <th data-k="brand">Бренд</th><th data-k="model">Модель</th><th data-k="serv" class="wrap">Услуга</th>
+        <th data-k="url" class="wrap">URL</th><th data-k="title" class="wrap">Title</th><th data-k="desc" class="wrap">Description</th>
+        <th data-k="seo" class="wrap">SEO-текст</th><th data-k="ped">Конкуренты</th><th data-k="prio">Приоритет</th></tr></thead><tbody id="b_tbody"></tbody></table></div>
+      <div class="pg"><span id="b_pgi"></span><button id="b_prev">←</button><button id="b_next">→</button></div>
+    </div>
+  </div>
+  <div class="section" id="s_cats">
+    <div class="card full">
+      <h3>SEO категории — без города (модель + услуга)</h3>
+      <div class="ped"><b>Образцы шаблонов Title / Description (по анализу 20 конкурентов):</b><br>
+        • Title: <code>Замена / Ремонт материнской платы на iMac 27, 2010 | Сервисный центр</code><br>
+        • Description: <code>… в сервисном центре. Профессиональный ремонт от опытных мастеров. Длительная гарантия и диагностика в день обращения.</code></div>
+      <div class="note">URL без города: <span class="mono">/remont-{бренд}/{модель}/{услуга}</span>. Title/Description/SEO-текст по агрегированному паттерну конкурентов.</div>
+      <div class="flt">
+        <select id="k_prio"></select><select id="k_brand"></select><select id="k_model"></select><select id="k_type"></select><select id="k_serv"></select><select id="k_ped"></select>
+        <input id="k_q" placeholder="поиск…" style="min-width:140px"><button class="ghost" id="k_reset">Сброс</button>
+        <span class="sp"></span><button class="dl" id="k_csv">⬇ Скачать таблицу (CSV)</button>
+      </div>
+      <div class="cnt" id="k_cnt"></div>
+      <div class="tbl-wrap"><table id="k_tbl"><thead><tr>
+        <th data-k="brand">Бренд</th><th data-k="model">Модель</th><th data-k="serv" class="wrap">Услуга</th>
+        <th data-k="url" class="wrap">URL</th><th data-k="title" class="wrap">Title</th><th data-k="desc" class="wrap">Description</th>
+        <th data-k="seo" class="wrap">SEO-текст</th><th data-k="ped">Конкуренты</th><th data-k="prio">Приоритет</th></tr></thead><tbody id="k_tbody"></tbody></table></div>
+      <div class="pg"><span id="k_pgi"></span><button id="k_prev">←</button><button id="k_next">→</button></div>
+    </div>
+  </div>
+  <div class="section" id="s_structure">
+    <div class="card full"><h3>Типы шаблонов сетки — URL, H1, метатеги, переменные</h3>
+      <div class="tbl-wrap"><table id="tpltbl"><thead></thead><tbody></tbody></table></div></div>
+    <div class="card full" style="margin-top:14px"><h3>Матрица «бренд × тип» — что есть у конкурентов, а что GAP</h3>
+      <div class="tbl-wrap"><table id="mtx"><thead></thead><tbody></tbody></table></div>
+      <div class="legend"><span class="tag yes">есть</span> у конкуренты &nbsp; <span class="tag gap">GAP</span> нет категории</div></div>
+    <div class="card full" style="margin-top:14px"><h3>Услуги по типам техники (семантика)</h3>
+      <div class="tbl-wrap"><table id="servtbl"><thead></thead><tbody></tbody></table></div></div>
+  </div>
+  <div class="section" id="s_modx">
+    <div class="card full"><h3>Почему шаблонная CMS (MODX) — правильный выбор для SEO-сеток</h3><div id="modx_args"></div></div>
+    <div class="card full" style="margin-top:14px"><h3>Что учесть в переменных, шаблонах и текстах</h3><div class="grid3" id="modx_checklist"></div></div>
+    <div class="card full" style="margin-top:14px"><h3>Соответствие терминов: MODX ↔ ваша LeadGen.CMS</h3>
+      <div class="tbl-wrap"><table id="maptbl"><thead></thead><tbody></tbody></table></div></div>
+  </div>
+  <div class="section" id="s_ext">
+    <div class="note" style="font-size:13.5px;line-height:1.6"><b>Расширения (extras) MODX для SEO-сетки.</b> MODX сам по себе — «голый» конструктор; всю SEO-мощь дают готовые дополнения из репозитория. Ниже — что ставить под сетку «бренд × модель × услуга × город» и зачем. Большинство пунктов в вашей LeadGen.CMS уже встроены (теги, наборы данных, генератор текстов) — список помогает понять, чего не хватает и что настроить.</div>
+    <div class="grid">
+      <div class="card"><h4>🏷️ Метатеги, индексация, дубли</h4><ul class="clean" style="font-size:12.5px;line-height:1.6">
+        <li><b>SeoTab</b> (в составе pdoTools) — добавляет к каждой странице поля Title, Description, Keywords, Canonical и управление robots (index/follow). <i>Польза: уникальные метатеги и канониклы на каждой из тысяч страниц из одной панели.</i></li>
+        <li><b>SEO Suite</b> — шаблоны метатегов, 301-редиректы, монитор 404, Open Graph для соцсетей. <i>Польза: массовое управление мета и редиректами, чистка битых ссылок на масштабе.</i></li>
+        <li><b>SeoPro</b> — авто-генерация meta description/keywords и контроль дублей метатегов. <i>Польза: ни одна страница не остаётся без мета, меньше каннибализации.</i></li>
+      </ul></div>
+      <div class="card"><h4>🔗 URL, ЧПУ и карта сайта</h4><ul class="clean" style="font-size:12.5px;line-height:1.6">
+        <li><b>Friendly URLs + Translit</b> (ядро) — человекочитаемые адреса с транслитерацией кириллицы (/remont-apple/iphone-15/zamena-ekrana/). <i>Польза: ЧПУ с ключами в адресе — фактор ранжирования.</i></li>
+        <li><b>pdoSitemap</b> — генерация XML-карты сайта (в т.ч. по сегментам). <i>Польза: быстрая индексация десятков тысяч страниц.</i></li>
+        <li><b>pdoCrumbs</b> — хлебные крошки с микроразметкой BreadcrumbList. <i>Польза: расширенный сниппет и понятная структура для поиска.</i></li>
+      </ul></div>
+      <div class="card"><h4>🧱 Генерация страниц сетки</h4><ul class="clean" style="font-size:12.5px;line-height:1.6">
+        <li><b>MIGX / migxdb</b> — пользовательские таблицы данных (модели, услуги, цены) и генерация страниц из них. <i>Польза: ядро «фабрики страниц» — аналог ваших «Наборов данных».</i></li>
+        <li><b>SeoFilter</b> — посадочные страницы под комбинации фильтров (бренд+услуга+город) с уникальными Title/Description/текстом. <i>Польза: автоматические оптимизированные страницы для сочетаний — точно под сетку.</i></li>
+        <li><b>Tagger</b> — теги и фасеты, страницы-подборки. <i>Польза: дополнительные точки входа и перелинковка по тегам.</i></li>
+        <li><b>Collections / Batcher / Importx</b> — управление большими каталогами и массовый импорт/создание страниц. <i>Польза: завести тысячи страниц из таблицы, а не руками.</i></li>
+      </ul></div>
+      <div class="card"><h4>🕸️ Перелинковка</h4><ul class="clean" style="font-size:12.5px;line-height:1.6">
+        <li><b>Linkbuilder</b> — автоматическая перелинковка по ключевым словам в тексте. <i>Польза: внутренний вес распределяется сам, без ручных ссылок.</i></li>
+        <li><b>pdoResources / getResources</b> — блоки «другие услуги для этой модели», «соседние города», «другие модели бренда». <i>Польза: связывает сетку, страницы не остаются «сиротами».</i></li>
+      </ul></div>
+      <div class="card"><h4>📝 Контент, формы, лиды</h4><ul class="clean" style="font-size:12.5px;line-height:1.6">
+        <li><b>FormIt</b> — формы заявок с валидацией, отправкой на почту и сохранением. <i>Польза: лидогенерация прямо со страниц сетки.</i></li>
+        <li><b>Tickets / Articles</b> — блог, FAQ, симптом-статьи. <i>Польза: информационный трафик и перелинковка на коммерческие страницы.</i></li>
+        <li><b>ContentBlocks / Fred</b> — блочная сборка и вариативность контента. <i>Польза: уникализация текстов против дублей на масштабе.</i></li>
+      </ul></div>
+      <div class="card"><h4>⚡ Скорость, картинки, мультидомен</h4><ul class="clean" style="font-size:12.5px;line-height:1.6">
+        <li><b>Кэш ядра + pdoTools</b> — мгновенная отдача готового HTML и быстрые списки. <i>Польза: скорость и краулинговый бюджет при десятках тысяч страниц.</i></li>
+        <li><b>pThumb (PHPThumbOf)</b> — превью изображений и alt по шаблону. <i>Польза: трафик из поиска по картинкам + ускорение загрузки.</i></li>
+        <li><b>Contexts</b> (ядро) — десятки доменов/поддоменов из одной инсталляции. <i>Польза: вся сетка-PBN управляется из одной точки.</i></li>
+      </ul></div>
+    </div>
+    <div class="card full"><h4>🎯 Минимальный набор под старт сетки</h4>
+      <div class="why" style="font-size:13px;line-height:1.7"><b>pdoTools</b> (SeoTab + pdoSitemap + pdoCrumbs + pdoResources) → <b>MIGX</b> (данные) → <b>SeoFilter</b> (страницы комбинаций) → <b>SEO Suite</b> (мета и редиректы) → <b>FormIt</b> (заявки) → <b>Linkbuilder</b> (перелинковка). Этого достаточно, чтобы развернуть сетку «бренд × модель × услуга × город» с уникальными метатегами, картой сайта, формами и автоперелинковкой.</div></div>
+    <div class="note" style="font-size:12.5px">Соответствие вашей системе LeadGen.CMS: «Наборы данных» ≈ MIGX, «Шаблоны»+«теги» ≈ Template + SeoTab, «Генератор текстов» ≈ ContentBlocks/спинтакс, «Сетки/Домены» ≈ Contexts, форма+«Журнал заявок» ≈ FormIt. То есть бóльшая часть расширений у вас уже реализована внутри платформы.</div>
+  </div>
+
+  <div class="section" id="s_meeting">
+    <div class="card full"><h3>Карта системы — LeadGen.CMS («SR Web Core» v5.0.1)</h3>
+      <p class="why" style="font-size:13px">Разобрано по 3 экранным записям совещания (86 кадров). Платформа генерирует лендинги по шаблону с подстановкой бренда/города. Полную аудио-расшифровку в песочнице сделать нельзя (нет доступа к ASR-моделям); 3 WAV готовы для внешней транскрипции.</p>
+      <div class="tbl-wrap" style="margin-top:10px"><table id="dstbl"><thead></thead><tbody></tbody></table></div></div>
+    <div class="grid" style="margin-top:14px">
+      <div class="card"><h4>Анатомия страницы-лендинга</h4><ul class="clean" id="anatomy"></ul></div>
+      <div class="card"><h4>Ключевые наблюдения / задачи</h4><ul class="clean" id="mnotes"></ul></div>
+    </div>
+  </div>
+  <p class="foot">Источник: агрегированный конкурентный анализ 20 сайтов; модели Apple/Samsung/Honor — реальные. Города на этом этапе = Москва; масштаб ×1117 — следующая волна.</p>
+</div>
+<script>
+var TYPES=["Смартфон","Планшет","Ноутбук","ПК","Моноблок","Монитор","Видеокарта","Приставка","ТВ","Фотоаппарат","Принтер/МФУ","Бытовая","Дрон","Часы/Наушники"];
+var PED_COVER={"Смартфон":["Apple","Samsung","Huawei","Xiaomi","Honor","Sony","Asus","Lenovo"],"Планшет":["Apple","Samsung","Huawei","Xiaomi","Asus","Lenovo","Sony","Acer"],"Ноутбук":["Apple","Samsung","Huawei","Asus","Lenovo","Acer","HP","MSI","Dell"],"ПК":["Asus","Acer","HP","MSI","Dell","Lenovo"],"Моноблок":["Apple"],"Приставка":["Sony"],"Часы/Наушники":["Apple"],"Монитор":[],"Видеокарта":[],"ТВ":[],"Фотоаппарат":[],"Принтер/МФУ":[],"Бытовая":[],"Дрон":[]};
+var BRANDS=[{n:"Apple",ped:4133,gap:false,note:"телефоны/планшеты/ноутбуки/iMac/Watch"},{n:"Samsung",ped:2360,gap:false,note:"телефоны (86 моделей)/планшеты/ноутбуки"},{n:"Asus",ped:261,gap:false,note:"телефоны/ноутбуки/планшеты"},{n:"Sony",ped:161,gap:false,note:"телефоны/планшеты/PlayStation"},{n:"Xiaomi",ped:119,gap:false,note:"телефоны/планшеты"},{n:"Honor",ped:116,gap:false,note:"телефоны (54 модели)"},{n:"Lenovo",ped:113,gap:false,note:"телефоны/ноутбуки/планшеты"},{n:"Huawei",ped:52,gap:false,note:"телефоны/ноутбуки/планшеты"},{n:"Acer",ped:null,gap:false,note:"ноутбуки/планшеты"},{n:"HP",ped:null,gap:false,note:"ноутбуки"},{n:"MSI",ped:null,gap:false,note:"ноутбуки"},{n:"Dell",ped:null,gap:false,note:"ноутбуки"},{n:"Canon",ped:null,gap:true,note:"НЕТ (фото)"},{n:"Nikon",ped:null,gap:true,note:"НЕТ (фото)"},{n:"Dyson",ped:null,gap:true,note:"НЕТ (бытовая)"},{n:"Bork",ped:null,gap:true,note:"НЕТ (бытовая)"},{n:"DJI",ped:null,gap:true,note:"НЕТ (дроны)"},{n:"Autel",ped:null,gap:true,note:"НЕТ (дроны)"}];
+var BRAND_TYPES={Apple:["Смартфон","Планшет","Ноутбук","ПК","Моноблок","Часы/Наушники"],Samsung:["Смартфон","Планшет","Ноутбук","Монитор","ТВ","Часы/Наушники"],Huawei:["Смартфон","Планшет","Ноутбук","Часы/Наушники"],Xiaomi:["Смартфон","Планшет","Ноутбук","ТВ","Бытовая","Часы/Наушники"],Honor:["Смартфон","Планшет","Ноутбук"],Sony:["Приставка","ТВ","Фотоаппарат","Смартфон","Часы/Наушники"],Asus:["Ноутбук","ПК","Монитор","Видеокарта","Смартфон"],Lenovo:["Ноутбук","ПК","Планшет","Моноблок"],Acer:["Ноутбук","ПК","Монитор","Моноблок"],HP:["Ноутбук","ПК","Моноблок","Принтер/МФУ"],MSI:["Ноутбук","ПК","Видеокарта","Монитор"],Dell:["Ноутбук","ПК","Монитор","Моноблок"],Canon:["Фотоаппарат","Принтер/МФУ"],Nikon:["Фотоаппарат"],Dyson:["Бытовая"],Bork:["Бытовая"],DJI:["Дрон","Фотоаппарат"],Autel:["Дрон"]};
+var MODELS={Apple:[["Apple Watch SE","Часы/Наушники"],["Apple Watch SE 2","Часы/Наушники"],["Apple Watch Series 1","Часы/Наушники"],["Apple Watch Series 2","Часы/Наушники"],["Apple Watch Series 3","Часы/Наушники"],["Apple Watch Series 4","Часы/Наушники"],["Apple Watch Series 5","Часы/Наушники"],["Apple Watch Series 6","Часы/Наушники"],["Apple Watch Series 7","Часы/Наушники"],["Apple Watch Series 8","Часы/Наушники"],["Apple Watch Series 9","Часы/Наушники"],["MacBook Air 11 A1370 2010-2012г.в.","Ноутбук"],["MacBook Air 11 A1465 2012-2013г.в.","Ноутбук"],["MacBook Air 11 A1465 2013-2015г.в.","Ноутбук"],["MacBook Air 13 A1237, A1204 2008-2009г.в.","Ноутбук"],["MacBook Air 13 A1369 2010-2012г.в.","Ноутбук"],["MacBook Air 13 A1466 2012-2013г.в.","Ноутбук"],["MacBook Air 13 A1466 2013-2015г.в.","Ноутбук"],["MacBook Pro 13 A1278 2008-2012г.в.","Ноутбук"],["MacBook Pro 13 A1425 2012-2013г.в.","Ноутбук"],["MacBook Pro 13 A1502 2013-2015г.в.","Ноутбук"],["MacBook Pro 15 A1286 2008-2012г.в.","Ноутбук"],["MacBook Pro 15 A1398 2012-2013г.в.","Ноутбук"],["MacBook Pro 15 A1398 2013-2015г.в.","Ноутбук"],["MacBook Retina 12&quot; Retina A1534 2015-2017","Ноутбук"],["iMac 20, 2009","Моноблок"],["iMac 21.5, 2009","Моноблок"],["iMac 21.5, 2017","Моноблок"],["iMac 21.5, 2019","Моноблок"],["iMac 21.5, Early 2013","Моноблок"],["iMac 21.5, Late 2011","Моноблок"],["iMac 21.5, Late 2012","Моноблок"],["iMac 21.5, Late 2012 A1418","Моноблок"],["iMac 21.5, Late 2013","Моноблок"],["iMac 21.5, Late 2015","Моноблок"],["iMac 21.5, Mid 2011","Моноблок"],["iMac 21.5, Mid 2011 A1311","Моноблок"],["iMac 21.5, Mid 2014","Моноблок"],["iMac 24,  2009","Моноблок"],["iMac 27 A1419  (2013)","Моноблок"],["iMac 27,  2010","Моноблок"],["iMac 27,  2013","Моноблок"],["iMac 27, 2009","Моноблок"],["iMac 27, 2019","Моноблок"],["iMac 27, Late 2012","Моноблок"],["iMac 27, Late 2013","Моноблок"],["iMac 27, Mid 2011","Моноблок"],["iMac 27, Mid 2012 A1312","Моноблок"],["iMac Mid 2010 A1311","Моноблок"],["iMac Mid 2010 A1312","Моноблок"],["iMac Pro 2017","Моноблок"],["iMac Retina 4K, 21.5, 2017","Моноблок"],["iMac Retina 4K, 21.5, Late 2015","Моноблок"],["iMac Retina 5K, 27, (2017) A1419","Моноблок"],["iMac Retina 5K, 27, 2017","Моноблок"],["iMac Retina 5K, 27, Late 2014","Моноблок"],["iMac Retina 5K, 27, Late 2015","Моноблок"],["iMac Retina 5K, 27, Mid 2015","Моноблок"],["iPad 10","Планшет"],["iPad 3 от 450 руб.","Планшет"],["iPad 4 от 450 руб.","Планшет"],["iPad 5","Планшет"],["iPad 6","Планшет"],["iPad 7","Планшет"],["iPad 8","Планшет"],["iPad 9","Планшет"],["iPad Air 2 от 450 руб.","Планшет"],["iPad Air 2019","Планшет"],["iPad Air 4","Планшет"],["iPad Air 5","Планшет"],["iPad Mini 5","Планшет"],["iPad Pro 10,5","Планшет"],["iPad Pro 11 (2018)","Планшет"],["iPad Pro 11 (2020)","Планшет"],["iPad Pro 11 (2021)","Планшет"],["iPad Pro 11 (2022)","Планшет"],["iPad Pro 12.9 (2017)","Планшет"],["iPad Pro 12.9 (2018)","Планшет"],["iPad Pro 12.9 (2020)","Планшет"],["iPad Pro 12.9 (2021)","Планшет"],["iPad Pro 12.9 (2022)","Планшет"],["iPad Pro 9.7","Планшет"],["iPad mini 2 от 450 руб.","Планшет"],["iPad mini 3 от 450 руб.","Планшет"],["iPad mini 4 от 450 руб.","Планшет"],["iPad mini 6","Планшет"],["iPhone 11 Pro","Смартфон"],["iPhone 11 по выгодной цене в сервисе Педант","Смартфон"],["iPhone 12 Pro","Смартфон"],["iPhone 12 в сервисном центре Сервис","Смартфон"],["iPhone 13 с гарантией в сервисе Сервис","Смартфон"],["iPhone 14 Plus по низкой цене в сервисе Сервис","Смартфон"],["iPhone 14 Pro в сервисном центре сервис","Смартфон"],["iPhone 14 в сервисном центре Сервис","Смартфон"],["iPhone 15 Pro Max от опытных специалистов Сервис","Смартфон"],["iPhone 15 Pro по выгодной цене в сервисе Сервис","Смартфон"],["iPhone 16 Plus с гарантией в сервисе сервис","Смартфон"],["iPhone 16 Pro в сервисном центре Сервис","Смартфон"],["iPhone 16 в федеральной сети сервис","Смартфон"],["iPhone 16e в сервисном центре Сервис","Смартфон"],["iPhone 17 Pro Max с гарантией в сервисе Сервис","Смартфон"],["iPhone 17 Pro в сервисном центре Сервис","Смартфон"],["iPhone 17e по низкой цене в сервис","Смартфон"],["iPhone 6S Plus в 707 сервисах Сервис","Смартфон"],["iPhone 6S по доступной цене в сервисе Сервис","Смартфон"],["iPhone 7 Plus по низкой цене в сервис","Смартфон"],["iPhone 7 с гарантией до 90 дней в сервис","Смартфон"],["iPhone SE по выгодной цене в сервисе Педант.ру","Смартфон"],["iPhone X от 590 руб. в сервис","Смартфон"],["iPhone XS Max от 590 руб. в сервисе сервис","Смартфон"]],Samsung:[["Samsung Galaxy A02","Смартфон"],["Samsung Galaxy A10","Смартфон"],["Samsung Galaxy A12 (2021)","Смартфон"],["Samsung Galaxy A13","Смартфон"],["Samsung Galaxy A14","Смартфон"],["Samsung Galaxy A15","Смартфон"],["Samsung Galaxy A16","Смартфон"],["Samsung Galaxy A20","Смартфон"],["Samsung Galaxy A21s","Смартфон"],["Samsung Galaxy A22","Смартфон"],["Samsung Galaxy A22s","Смартфон"],["Samsung Galaxy A23","Смартфон"],["Samsung Galaxy A24","Смартфон"],["Samsung Galaxy A25","Смартфон"],["Samsung Galaxy A3 (2017)","Смартфон"],["Samsung Galaxy A3 по низким ценам","Смартфон"],["Samsung Galaxy A30","Смартфон"],["Samsung Galaxy A30s","Смартфон"],["Samsung Galaxy A31","Смартфон"],["Samsung Galaxy A32","Смартфон"],["Samsung Galaxy A32 5G","Смартфон"],["Samsung Galaxy A33","Смартфон"],["Samsung Galaxy A34","Смартфон"],["Samsung Galaxy A35","Смартфон"],["Samsung Galaxy A36","Смартфон"],["Samsung Galaxy A40","Смартфон"],["Samsung Galaxy A41","Смартфон"],["Samsung Galaxy A5 (2015)","Смартфон"],["Samsung Galaxy A50","Смартфон"],["Samsung Galaxy A51","Смартфон"],["Samsung Galaxy A52","Смартфон"],["Samsung Galaxy A53","Смартфон"],["Samsung Galaxy A54","Смартфон"],["Samsung Galaxy A55","Смартфон"],["Samsung Galaxy A56","Смартфон"],["Samsung Galaxy A70","Смартфон"],["Samsung Galaxy A71 от 490 руб","Смартфон"],["Samsung Galaxy A72","Смартфон"],["Samsung Galaxy A73","Смартфон"],["Samsung Galaxy J3","Смартфон"],["Samsung Galaxy J3 (2017)","Смартфон"],["Samsung Galaxy J4","Смартфон"],["Samsung Galaxy J5","Смартфон"],["Samsung Galaxy J5 (2016)","Смартфон"],["Samsung Galaxy J5 (2017)","Смартфон"],["Samsung Galaxy J6","Смартфон"],["Samsung Galaxy J7","Смартфон"],["Samsung Galaxy J7 (2017)","Смартфон"],["Samsung Galaxy J8","Смартфон"],["Samsung Galaxy M12","Смартфон"],["Samsung Galaxy M21","Смартфон"],["Samsung Galaxy M31","Смартфон"],["Samsung Galaxy M31s","Смартфон"],["Samsung Galaxy Note 10","Смартфон"],["Samsung Galaxy Note 10 Plus","Смартфон"],["Samsung Galaxy Note 20","Смартфон"],["Samsung Galaxy Note 20 Ultra","Смартфон"],["Samsung Galaxy Note 9","Смартфон"],["Samsung Galaxy S10","Смартфон"],["Samsung Galaxy S10 Plus","Смартфон"],["Samsung Galaxy S10e","Смартфон"],["Samsung Galaxy S20","Смартфон"],["Samsung Galaxy S20 FE","Смартфон"],["Samsung Galaxy S20 Plus","Смартфон"],["Samsung Galaxy S20 Ultra","Смартфон"],["Samsung Galaxy S21","Смартфон"],["Samsung Galaxy S21 FE","Смартфон"],["Samsung Galaxy S21 Plus","Смартфон"],["Samsung Galaxy S21 Ultra","Смартфон"],["Samsung Galaxy S22","Смартфон"],["Samsung Galaxy S22 Ultra","Смартфон"],["Samsung Galaxy S23","Смартфон"],["Samsung Galaxy S23 Ultra","Смартфон"],["Samsung Galaxy S24","Смартфон"],["Samsung Galaxy S24 Ultra","Смартфон"],["Samsung Galaxy S25","Смартфон"],["Samsung Galaxy S25 Ultra","Смартфон"],["Samsung Galaxy S6 Edge Plus","Смартфон"],["Samsung Galaxy S7 Edge","Смартфон"],["Samsung Galaxy S8","Смартфон"],["Samsung Galaxy S8 Plus","Смартфон"],["Samsung Galaxy S9","Смартфон"],["Samsung Galaxy S9 Plus","Смартфон"],["Samsung Galaxy Z Flip","Смартфон"],["Samsung Galaxy Z Flip 7","Смартфон"],["Samsung Galaxy Z Fold 4","Смартфон"],["Galaxy Tab S9","Планшет"],["Galaxy Tab S8","Планшет"],["Galaxy Tab A8","Планшет"],["Galaxy Book4","Ноутбук"],["Galaxy Book3 Pro","Ноутбук"]],Asus:[["ROG Strix G16","Ноутбук"],["ROG Zephyrus G14","Ноутбук"],["TUF Gaming A15","Ноутбук"],["ZenBook 14","Ноутбук"],["VivoBook 15","Ноутбук"],["ProArt Studiobook","Ноутбук"],["ROG Swift PG279","Монитор"],["TUF Gaming Monitor","Монитор"],["Dual RTX 4070","Видеокарта"],["TUF RTX 4060","Видеокарта"],["ROG Phone 8","Смартфон"]],Sony:[["PlayStation 5","Приставка"],["PlayStation 4 Pro","Приставка"],["Xperia 1 V","Смартфон"],["Xperia 5 IV","Смартфон"],["Bravia XR A80L","ТВ"],["Bravia X90L","ТВ"],["Alpha A7 IV","Фотоаппарат"],["Alpha A7 III","Фотоаппарат"],["Alpha A6400","Фотоаппарат"],["WH-1000XM5","Часы/Наушники"],["WF-1000XM4","Часы/Наушники"]],Xiaomi:[["14 Pro","Смартфон"],["14","Смартфон"],["13T Pro","Смартфон"],["Redmi Note 13 Pro","Смартфон"],["Redmi Note 12","Смартфон"],["Redmi 13C","Смартфон"],["POCO X6 Pro","Смартфон"],["12T","Смартфон"],["Mi 11","Смартфон"],["Pad 6","Планшет"],["Redmi Pad SE","Планшет"],["Mi Notebook Pro","Ноутбук"],["TV A2","ТВ"],["Robot Vacuum S10","Бытовая"]],Honor:[["Honor 10","Смартфон"],["Honor 10 Lite","Смартфон"],["Honor 10i","Смартфон"],["Honor 10x Lite","Смартфон"],["Honor 20","Смартфон"],["Honor 20 Lite","Смартфон"],["Honor 20 Pro","Смартфон"],["Honor 200 в сервисном центре Сервис","Смартфон"],["Honor 20E","Смартфон"],["Honor 20I","Смартфон"],["Honor 20S","Смартфон"],["Honor 30 PRO Plus","Смартфон"],["Honor 30 Pro","Смартфон"],["Honor 30 Ремонт","Смартфон"],["Honor 30S","Смартфон"],["Honor 30i","Смартфон"],["Honor 50","Смартфон"],["Honor 50 lite","Смартфон"],["Honor 5X","Смартфон"],["Honor 6","Смартфон"],["Honor 6X","Смартфон"],["Honor 7","Смартфон"],["Honor 70","Смартфон"],["Honor 70 Pro","Смартфон"],["Honor 70 Pro Plus","Смартфон"],["Honor 7A","Смартфон"],["Honor 7C","Смартфон"],["Honor 7X","Смартфон"],["Honor 8","Смартфон"],["Honor 8A","Смартфон"],["Honor 8C","Смартфон"],["Honor 8S","Смартфон"],["Honor 8X","Смартфон"],["Honor 9","Смартфон"],["Honor 9 Lite","Смартфон"],["Honor 90 Lite в сервисном центре Сервис","Смартфон"],["Honor 90 в сервисном центре Сервис","Смартфон"],["Honor 9S","Смартфон"],["Honor 9x","Смартфон"],["Honor View 20","Смартфон"],["Honor X6a в сервисном центре Сервис","Смартфон"],["Honor X6b в сервисном центре Сервис","Смартфон"],["Honor X7","Смартфон"],["Honor X7a в сервисном центре Сервис","Смартфон"],["Honor X7b в сервисном центре Сервис","Смартфон"],["Honor X7c в сервисном центре Сервис","Смартфон"],["Honor X8","Смартфон"],["Honor X8a в сервисном центре Сервис","Смартфон"],["Honor X8b в сервисном центре Сервис","Смартфон"],["Honor X9a","Смартфон"],["Honor X9b в сервисном центре Сервис","Смартфон"],["Honor X9c в сервисном центре Сервис","Смартфон"],["телефонов Honor 9A","Смартфон"],["телефонов Honor 9C","Смартфон"],["Honor MagicBook 14","Ноутбук"],["Honor Pad 9","Планшет"]],Lenovo:[["ThinkPad X1 Carbon","Ноутбук"],["IdeaPad 3","Ноутбук"],["Legion 5 Pro","Ноутбук"],["Legion Pro 7","Ноутбук"],["Yoga 7","Ноутбук"],["ThinkBook 14","Ноутбук"],["V15","Ноутбук"],["Tab P11","Планшет"],["Tab M10","Планшет"],["IdeaCentre AIO 3","Моноблок"],["ThinkCentre M90a","Моноблок"]],Huawei:[["P60 Pro","Смартфон"],["P50 Pro","Смартфон"],["Mate 50 Pro","Смартфон"],["Mate 40 Pro","Смартфон"],["Nova 11","Смартфон"],["Nova 9","Смартфон"],["P40 Lite","Смартфон"],["P30 Pro","Смартфон"],["MatePad 11","Планшет"],["MatePad Pro","Планшет"],["MateBook D16","Ноутбук"],["MateBook X Pro","Ноутбук"],["Watch GT 4","Часы/Наушники"]],Acer:[["Aspire 5","Ноутбук"],["Aspire 3","Ноутбук"],["Nitro 5","Ноутбук"],["Predator Helios 300","Ноутбук"],["Swift 3","Ноутбук"],["Swift Go 14","Ноутбук"],["TravelMate P2","Ноутбук"],["Aspire C24","Моноблок"],["Nitro XV272","Монитор"],["Predator X28","Монитор"]],HP:[["Pavilion 15","Ноутбук"],["ProBook 450 G10","Ноутбук"],["EliteBook 840 G10","Ноутбук"],["Omen 16","Ноутбук"],["Victus 15","Ноутбук"],["Spectre x360","Ноутбук"],["Envy 13","Ноутбук"],["LaserJet Pro M404","Принтер/МФУ"],["DeskJet 2720","Принтер/МФУ"],["All-in-One 24","Моноблок"]],MSI:[["Katana 15","Ноутбук"],["Stealth 16","Ноутбук"],["Cyborg 15","Ноутбук"],["Raider GE78","Ноутбук"],["Modern 14","Ноутбук"],["Prestige 14","Ноутбук"],["GeForce RTX 4070 Gaming","Видеокарта"],["GeForce RTX 4060 Ventus","Видеокарта"],["Optix MAG274","Монитор"],["MAG B650 (плата)","ПК"]],Dell:[["XPS 13","Ноутбук"],["XPS 15","Ноутбук"],["Inspiron 15","Ноутбук"],["Latitude 7440","Ноутбук"],["Vostro 15","Ноутбук"],["G15 Gaming","Ноутбук"],["Alienware m16","Ноутбук"],["Precision 5680","Ноутбук"],["UltraSharp U2723","Монитор"],["OptiPlex AIO","Моноблок"]],Canon:[["EOS R6 Mark II","Фотоаппарат"],["EOS R5","Фотоаппарат"],["EOS R7","Фотоаппарат"],["EOS 5D Mark IV","Фотоаппарат"],["EOS 90D","Фотоаппарат"],["EOS 250D","Фотоаппарат"],["EOS M50 Mark II","Фотоаппарат"],["PowerShot G7 X","Фотоаппарат"],["PIXMA G3411","Принтер/МФУ"],["i-SENSYS MF3010","Принтер/МФУ"]],Nikon:[["Z6 II","Фотоаппарат"],["Z7 II","Фотоаппарат"],["Z5","Фотоаппарат"],["Zfc","Фотоаппарат"],["D850","Фотоаппарат"],["D780","Фотоаппарат"],["D7500","Фотоаппарат"],["D5600","Фотоаппарат"],["D3500","Фотоаппарат"],["Coolpix P1000","Фотоаппарат"]],Dyson:[["V15 Detect","Бытовая"],["V12 Detect Slim","Бытовая"],["V11","Бытовая"],["V8","Бытовая"],["Airwrap Complete","Бытовая"],["Supersonic","Бытовая"],["Corrale","Бытовая"],["Hot+Cool","Бытовая"],["Purifier Big+Quiet","Бытовая"]],Bork:[["V810 пылесос","Бытовая"],["V710 пылесос","Бытовая"],["Q800 увлажнитель","Бытовая"],["P701 фен","Бытовая"],["K810 чайник","Бытовая"],["C800 кофемашина","Бытовая"],["U800 утюг","Бытовая"],["A800 очиститель","Бытовая"]],DJI:[["Mavic 3 Pro","Дрон"],["Mavic 3","Дрон"],["Air 3","Дрон"],["Air 2S","Дрон"],["Mini 4 Pro","Дрон"],["Mini 3","Дрон"],["FPV","Дрон"],["Avata 2","Дрон"],["Osmo Pocket 3","Фотоаппарат"],["Osmo Action 4","Фотоаппарат"]],Autel:[["EVO Lite+","Дрон"],["EVO II Pro V3","Дрон"],["EVO Nano+","Дрон"],["EVO Max 4T","Дрон"],["Lite Enterprise","Дрон"],["Robotics Alpha","Дрон"]]};
+var SERV_BY_TYPE={"Смартфон":["Замена аккумулятора","Замена стекла/экрана","Замена дисплея","Замена динамика","Ремонт материнской платы","Восстановление после влаги","Замена камеры","Замена разъёма зарядки","Снятие пароля","Диагностика"],"Планшет":["Замена стекла/экрана","Замена аккумулятора","Замена разъёма зарядки","Ремонт материнской платы","Восстановление после влаги","Диагностика"],"Ноутбук":["Замена матрицы","Замена клавиатуры","Чистка от пыли и термопаста","Ремонт цепи питания","Замена разъёма питания","Восстановление после залития","Замена аккумулятора","Апгрейд SSD/ОЗУ","Диагностика"],"ПК":["Диагностика","Чистка от пыли","Замена блока питания","Ремонт материнской платы","Апгрейд комплектующих","Восстановление данных","Настройка ОС"],"Моноблок":["Замена матрицы","Чистка от пыли","Ремонт блока питания","Замена HDD/SSD","Восстановление после залития"],"Монитор":["Ремонт подсветки","Замена матрицы","Ремонт платы питания","Замена разъёмов"],"Видеокарта":["Замена термопрокладок","Реболл/ремонт GPU","Ремонт цепей питания","Прошивка BIOS"],"Приставка":["Чистка и термопаста","Ремонт HDMI-порта","Замена привода","Ремонт джойстиков (дрифт)"],"ТВ":["Замена матрицы","Ремонт подсветки","Ремонт платы питания","Ремонт Smart-TV"],"Фотоаппарат":["Чистка матрицы","Замена затвора","Ремонт байонета","Замена дисплея","Ремонт объектива","Диагностика"],"Принтер/МФУ":["Заправка картриджа","Ремонт печатающей головки","Замена ролика захвата","Ремонт узла подачи бумаги"],"Бытовая":["Замена аккумулятора","Ремонт мотора","Замена фильтров/щёток","Ремонт платы управления","Замена ТЭН","Диагностика"],"Дрон":["Ремонт подвеса (гимбала)","Замена пропеллеров/моторов","Калибровка","Ремонт камеры","Замена аккумулятора","Прошивка"],"Часы/Наушники":["Замена аккумулятора","Замена стекла","Ремонт зарядки","Замена динамика"]};
+var DIRS=[["Телефоны",6060],["Ноутбуки",1137],["Планшеты",1126],["Моноблоки",576],["Компьютеры",38],["Колонки",23],["Часы",16],["Приставки",14]];
+var SERV_TOP=[["Замена аккумулятора",279],["Обновление ПО",258],["Диагностика",258],["Замена стекла/экрана",258],["Замена динамика",254],["Замена микрофона",253],["Ремонт мат. платы",250],["После влаги",221],["Замена камеры",217],["Замена разъёма зарядки",191]];
+var TPL_ROWS=[["Бренд × Модель × Услуга (как конкуренты)","/remont-{бренд}/{модель}/{услуга}","{Услуга} на {Модель}","{Услуга} на {Модель} | Сервисный центр","{Услуга} на {Модель} в сервисном центре. Профессиональный ремонт, гарантия, диагностика в день обращения.","{Бренд},{Модель},{Услуга},{цена}","Самый частотный (7849 у конкуренты)"],["… + Город (Beta)","/remont-{бренд}/{модель}/{услуга}/moskva","{Услуга} на {Модель} в Москве","{Услуга} на {Модель} в Москве — цена","{Услуга} на {Модель} в Москве: диагностика, гарантия, выезд.","{...}+{Город_пр}","Гео-расширение"],["Модель-хаб","/remont-{бренд}/{модель}","Ремонт {Модель}","Ремонт {Модель} — все услуги и цены","Ремонт {Модель}: услуги, цены, гарантия. Диагностика бесплатно.","{Бренд},{Модель},{Услуги[]}","Навигация + вес"],["Бренд-хаб","/remont-{бренд}","Сервисный центр {Бренд}","Сервисный центр {Бренд} | Ремонт {Бренд} от 490 ₽","Ремонт {Бренд} в федеральной сети. Низкие цены и гарантия.","{Бренд},{Модели[]}","Вес на бренд"],["Категория","/remont-{категория}","Ремонт {категория_рд}","Ремонт {категория_рд} от 490 ₽","Ремонт {категория_рд} в день обращения. Гарантия.","{Категория}","Верх структуры"]];
+var MAP_ROWS=[["Вёрстка страницы","Template","Шаблон"],["Переменные","Template Variables (TV)","Теги (main_img, type_img…)"],["Справочники","TV-источники","Наборы данных (Бренды, Модели, Города, Цены)"],["Сочетания","связи / Tagger","Связки наборов (brands_to_types)"],["Много доменов","Contexts","Домены / Сетки / Прокси"],["Блоки","Chunks","Блоки шаблона"],["Логика/склонения","Snippets","Генератор текстов / Сопоставления"],["Формы","FormIt","Форма + Журнал заявок"],["Мета/анти-дубли","SEO Suite / SeoPro","Шаблоны метатегов"]];
+var MODX_ARGS=[["Множество доменов из одного ядра","Один набор шаблонов и данных на десятки доменов; обновление на всю сетку, контент изолирован. У вас — «Домены / Сетки / Прокси»."],["Шаблон + переменные (TV)","Из 1 шаблона — тысячи страниц, отличие только в значениях. Меняешь шаблон → все; строку данных → одну."],["Чанки и сниппеты","Переиспользуемые блоки + логика (склонения, цены) убирают дубли и склоняют города/бренды на лету."],["Кэш и быстрые списки (pdoTools)","Десятки тысяч страниц открываются мгновенно. Скорость = ранжирование и краулинговый бюджет."],["Массовый импорт","Сетку не заводят руками — справочники (Бренды, Модели, Города, Цены) + импорт."],["Расширения","FormIt, SEO Suite/SeoPro, Tagger, MIGX — не изобретать, усилия в контент."]];
+var CHECK=[["Склонения (падежи)","«в Москве», а не «в Москва»; «{Модель_пр}». Падежи в справочнике или морфология. Ошибки на тысячах страниц = фильтр."],["Fallback пустых значений","Нет картинки/цены — заглушка/скрытие. Не публиковать без обязательных полей."],["Уникальные картинки + alt","main_img/type_img по бренду и модели, alt «{Услуга} {Модель}»."],["Цены как переменная","Реальные цены по услуге/модели — интент и уникализация."],["Title/Description/H1 разные","Шаблоны метатегов с переменными; H1 ≠ Title."],["Шаблоны под интенты","Модель×услуга, модель-хаб, бренд-хаб, категория, FAQ, симптом."],["Schema.org","Service, LocalBusiness, FAQPage, BreadcrumbList, AggregateRating → выше CTR."],["Анти-дубли (генератор)","3–5 вариантов блоков, перестановки, синонимы."],["Поэтапный запуск","Сначала GAP-категории (фото/бытовая/дроны/ТВ/мониторы) и города-доноры."],["Гео-достоверность (NAP)","Реальные телефон/адрес по городу. Единый «999» роняет локальное ранжирование."],["Перелинковка","Модель↔услуги↔бренд↔категория↔город."],["Техгигиена","Canonical, sitemap, ЧПУ, контроль ошибок."]];
+var DATASETS=[["Бренды","brands","42","Ось бренда"],["Типы техники","types","80","Блок «что ремонтируем»"],["Цены на услуги","prices","824","Таблицы цен"],["Города","cities","1117","Гео-ось"],["Области","regions","85","Региональные хабы"],["Шаблоны","templates","154","Тексты-заготовки"],["Связка brands_to_types","—","187","Типы по бренду"]];
+var ANATOMY=["Hero: H1 «Ремонт техники {Бренд} в {Городе}», УТП, форма, main_img","4 преимущества","«Что ремонтируем» — типы по бренду","«Как работает центр»","FAQ","SEO-текст","Горячая линия + форма + скидка 15 %"];
+var MNOTES=["LeadGen.CMS / SR Web Core v5.0.1, leadgen.top","Теги: type_img, main_img, color","Потенциал 42×1117 ≈ 46 900 стр.","Leica «No Image» — заполнить","Телефон-заглушка 999 — реальные NAP","Журнал ошибок: 2","Аудио вне песочницы; 3 WAV готовы"];
+function el(id){return document.getElementById(id);}
+var slugMap={"а":"a","б":"b","в":"v","г":"g","д":"d","е":"e","ё":"e","ж":"zh","з":"z","и":"i","й":"y","к":"k","л":"l","м":"m","н":"n","о":"o","п":"p","р":"r","с":"s","т":"t","у":"u","ф":"f","х":"h","ц":"c","ч":"ch","ш":"sh","щ":"sch","ъ":"","ы":"y","ь":"","э":"e","ю":"yu","я":"ya"};
+function slug(s){return s.toLowerCase().split("").map(function(c){return slugMap[c]!==undefined?slugMap[c]:c;}).join("").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");}
+var TRB={Apple:"apple",Samsung:"samsung",Huawei:"huawei",Xiaomi:"xiaomi",Honor:"honor",Sony:"sony",Asus:"asus",Lenovo:"lenovo",Acer:"acer",HP:"hp",MSI:"msi",Dell:"dell",Canon:"canon",Nikon:"nikon",Dyson:"dyson",Bork:"bork",DJI:"dji",Autel:"autel"};
+function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;");}
+function bars(host,rows,cls){var m=Math.max.apply(null,rows.map(function(r){return r[1];}));host.innerHTML=rows.map(function(r){var w=Math.max(2,Math.round(r[1]/m*100));var vl=r[1]>=1000?(r[1]/1000).toFixed(r[1]>=10000?0:1)+"k":r[1];return '<div class="bar"><span class="lbl" title="'+r[0]+'">'+r[0]+'</span><span class="trk"><span class="fil '+(r[2]||cls||"")+'" style="width:'+w+'%"></span></span><span class="vl">'+vl+'</span></div>';}).join("");}
+document.querySelectorAll(".tab").forEach(function(t){t.onclick=function(){document.querySelectorAll(".tab").forEach(function(x){x.classList.remove("on");});document.querySelectorAll(".section").forEach(function(x){x.classList.remove("on");});t.classList.add("on");el("s_"+t.dataset.s).classList.add("on");};});
+var CAT=[];
+BRANDS.forEach(function(b){(MODELS[b.n]||[]).forEach(function(md){var model=md[0],type=md[1];(SERV_BY_TYPE[type]||[]).forEach(function(sv){var inPed=(PED_COVER[type]||[]).indexOf(b.n)>=0;CAT.push({brand:b.n,model:model,type:type,serv:sv,base:"/remont-"+TRB[b.n]+"/"+slug(model)+"/"+slug(sv),ped:inPed?"есть":"нет",gap:!inPed,prio:!inPed?"GAP — высокий":"Паритет"});});});});
+function seoText(c,withCity){var t=c.serv+" на "+c.model+" — частая причина обращения в сервис. Проводим бесплатную диагностику, используем оригинальные детали с гарантией и выполняем ремонт в день обращения. Стоимость зависит от модификации — точную цену подскажем по телефону или в чате. Гарантия до 24 месяцев.";if(withCity)t+=" Мастер в Москве, бесплатный выезд курьера в пределах города.";return t;}
+function rowView(c,withCity){var url=withCity?c.base+"/moskva":c.base;var h1=withCity?(c.serv+" на "+c.model+" в Москве"):(c.serv+" на "+c.model);var title=withCity?(c.serv+" на "+c.model+" в Москве — цена"):(c.serv+" на "+c.model+" | Сервисный центр");var desc=withCity?(c.serv+" на "+c.model+" в Москве: диагностика, гарантия до 24 мес., выезд курьера."):(c.serv+" на "+c.model+" в сервисном центре. Профессиональный ремонт от опытных мастеров, длительная гарантия и диагностика в день обращения.");return {url:url,h1:h1,title:title,desc:desc,seo:seoText(c,withCity)};}
+var prioRank={"GAP — высокий":0,"Паритет":1};
+var ALL_MODELS=[];CAT.forEach(function(c){if(ALL_MODELS.indexOf(c.model)<0)ALL_MODELS.push(c.model);});ALL_MODELS.sort();
+function makeCatalog(pfx,withCity){
+  var f={prio:el(pfx+"_prio"),brand:el(pfx+"_brand"),model:el(pfx+"_model"),type:el(pfx+"_type"),serv:el(pfx+"_serv"),ped:el(pfx+"_ped"),q:el(pfx+"_q")};
+  function opts(sel,label,vals){sel.innerHTML='<option value="">'+label+'</option>'+vals.map(function(v){return '<option>'+esc(v)+'</option>';}).join("");}
+  opts(f.prio,"Приоритет: все",["GAP — высокий","Паритет"]);
+  opts(f.brand,"Бренд: все",BRANDS.map(function(b){return b.n;}));
+  function refreshModels(){var bv=f.brand.value;var ms=bv?(MODELS[bv]||[]).map(function(m){return m[0];}):ALL_MODELS;opts(f.model,"Модель: все",ms);}
+  refreshModels();
+  opts(f.type,"Тип: все",TYPES);
+  var allServ=[];CAT.forEach(function(c){if(allServ.indexOf(c.serv)<0)allServ.push(c.serv);});allServ.sort();
+  opts(f.serv,"Услуга: все",allServ);
+  opts(f.ped,"Конкуренты: все",["есть","нет"]);
+  var sortK="prio",sortDir=1,page=0,PS=100;
+  function filtered(){var q=f.q.value.trim().toLowerCase();
+    var r=CAT.filter(function(c){return (!f.prio.value||c.prio===f.prio.value)&&(!f.brand.value||c.brand===f.brand.value)&&(!f.model.value||c.model===f.model.value)&&(!f.type.value||c.type===f.type.value)&&(!f.serv.value||c.serv===f.serv.value)&&(!f.ped.value||c.ped===f.ped.value)&&(!q||(c.brand+c.model+c.serv+c.base).toLowerCase().indexOf(q)>=0);});
+    r.sort(function(a,b){var x,y;if(sortK==="prio"){x=prioRank[a.prio];y=prioRank[b.prio];}else if(sortK==="url"||sortK==="title"||sortK==="desc"||sortK==="seo"){x=rowView(a,withCity)[sortK].toLowerCase();y=rowView(b,withCity)[sortK].toLowerCase();}else{x=(a[sortK]||"").toLowerCase();y=(b[sortK]||"").toLowerCase();}return (x<y?-1:x>y?1:0)*sortDir;});
+    return r;}
+  function render(){var r=filtered();var pages=Math.max(1,Math.ceil(r.length/PS));if(page>=pages)page=pages-1;if(page<0)page=0;var sl=r.slice(page*PS,page*PS+PS);
+    el(pfx+"_cnt").textContent="Показано "+r.length+" страниц-кандидатов"+(withCity?" · город: Москва":" · без города");
+    el(pfx+"_tbody").innerHTML=sl.map(function(c){var v=rowView(c,withCity);return '<tr><td><b>'+c.brand+'</b></td><td>'+esc(c.model)+'</td><td class="wrap">'+esc(c.serv)+'</td><td class="wrap"><span class="mono">'+v.url+'</span></td><td class="wrap">'+esc(v.title)+'</td><td class="wrap">'+esc(v.desc)+'</td><td class="wrap">'+esc(v.seo)+'</td><td><span class="tag '+(c.ped==="нет"?"no":"yes")+'">'+c.ped+'</span></td><td><span class="tag '+(c.gap?"gap":"mid")+'">'+c.prio+'</span></td></tr>';}).join("");
+    el(pfx+"_pgi").textContent=(page+1)+" / "+pages;el(pfx+"_prev").disabled=page<=0;el(pfx+"_next").disabled=page>=pages-1;}
+  f.brand.onchange=function(){page=0;refreshModels();render();};
+  [f.prio,f.model,f.type,f.serv,f.ped].forEach(function(s){s.onchange=function(){page=0;render();};});
+  f.q.oninput=function(){page=0;render();};
+  el(pfx+"_reset").onclick=function(){[f.prio,f.brand,f.model,f.type,f.serv,f.ped].forEach(function(s){s.value="";});f.q.value="";refreshModels();page=0;render();};
+  el(pfx+"_prev").onclick=function(){page--;render();};el(pfx+"_next").onclick=function(){page++;render();};
+  document.querySelectorAll("#"+pfx+"_tbl th").forEach(function(th){th.onclick=function(){var k=th.dataset.k;if(sortK===k)sortDir*=-1;else{sortK=k;sortDir=1;}render();};});
+  el(pfx+"_csv").onclick=function(){var r=filtered();var head=["Бренд","Модель","Услуга","URL","Title","Description","SEO-текст","конкуренты","Приоритет"];var rows=r.map(function(c){var v=rowView(c,withCity);return [c.brand,c.model,c.serv,v.url,v.title,v.desc,v.seo,c.ped,c.prio];});var csv=[head].concat(rows).map(function(a){return a.map(function(x){return '"'+String(x).replace(/"/g,'""')+'"';}).join(";");}).join("\n");var a=document.createElement("a");a.href=URL.createObjectURL(new Blob(["﻿"+csv],{type:"text/csv"}));a.download="content-plan-"+(withCity?"moskva":"categories")+".csv";a.click();};
+  render();
+}
+var gapBrands=BRANDS.filter(function(b){return b.gap;}).length;
+var gapTypes=TYPES.filter(function(t){return (PED_COVER[t]||[]).length===0;}).length;
+el("kpis").innerHTML=[["v","18","Целевых брендов"],["v g",String(gapBrands),"GAP-брендов (нет у конкурентов)"],["v g",String(gapTypes),"GAP-типов"],["v",String(CAT.length),"Страниц-кандидатов"],["v",String(410),"Моделей в каталоге"],["v","9 105","Стр. у конкурентов"]].map(function(k){return '<div class="kpi"><div class="'+k[0]+'">'+k[1]+'</div><div class="l">'+k[2]+'</div></div>';}).join("");
+(function(){var host=el("c_brands");var maxPed=Math.max.apply(null,BRANDS.map(function(b){return b.ped||0;}));host.innerHTML=BRANDS.map(function(b){if(b.gap)return '<div class="bar"><span class="lbl" title="'+b.note+'">'+b.n+'</span><span class="trk"><span class="fil g" style="width:16%"></span></span><span class="vl" style="color:#2e7d52;font-weight:600">GAP</span></div>';var w=b.ped?Math.max(6,Math.round(b.ped/maxPed*100)):10;var vl=b.ped?(b.ped>=1000?(b.ped/1000).toFixed(1)+"k":b.ped):"есть";return '<div class="bar"><span class="lbl" title="'+b.note+'">'+b.n+'</span><span class="trk"><span class="fil" style="width:'+w+'%"></span></span><span class="vl">'+vl+'</span></div>';}).join("");})();
+(function(){var rows=TYPES.map(function(t){return [t,(PED_COVER[t]||[]).length];});rows.sort(function(a,b){return a[1]-b[1];});var host=el("c_gaptypes");host.innerHTML=rows.map(function(r){var g=r[1]===0;return '<div class="bar"><span class="lbl">'+r[0]+'</span><span class="trk"><span class="fil '+(g?"g":"")+'" style="width:'+(g?90:Math.min(100,r[1]*11))+'%"></span></span><span class="vl" style="'+(g?"color:#2e7d52;font-weight:600":"")+'">'+(g?"GAP":r[1]+" бр.")+'</span></div>';}).join("");})();
+bars(el("c_dir"),DIRS,"o");bars(el("c_serv"),SERV_TOP,"");
+makeCatalog("b",true);makeCatalog("k",false);
+(function(){var th=document.querySelector("#tpltbl thead"),tb=document.querySelector("#tpltbl tbody");th.innerHTML="<tr>"+["Тип шаблона","URL (ЧПУ)","H1","Title","Description","Переменные","Интент"].map(function(h){return '<th class="wrap">'+h+'</th>';}).join("")+"</tr>";tb.innerHTML=TPL_ROWS.map(function(r){return "<tr>"+r.map(function(c,i){return '<td class="wrap">'+(i===1?'<span class="mono">'+esc(c)+'</span>':esc(c))+'</td>';}).join("")+"</tr>";}).join("");})();
+(function(){var th=document.querySelector("#mtx thead"),tb=document.querySelector("#mtx tbody");th.innerHTML='<tr><th>Бренд</th>'+TYPES.map(function(t){return '<th style="text-align:center" title="'+t+'">'+t+'</th>';}).join("")+'</tr>';tb.innerHTML=BRANDS.map(function(b){return '<tr><td><b>'+b.n+'</b></td>'+TYPES.map(function(t){var has=(BRAND_TYPES[b.n]||[]).indexOf(t)>=0;if(!has)return '<td></td>';var inPed=(PED_COVER[t]||[]).indexOf(b.n)>=0;return '<td style="text-align:center"><span class="tag '+(inPed?"yes":"gap")+'" style="padding:1px 6px">'+(inPed?"есть":"GAP")+'</span></td>';}).join("")+'</tr>';}).join("");})();
+(function(){var th=document.querySelector("#servtbl thead"),tb=document.querySelector("#servtbl tbody");th.innerHTML="<tr><th>Тип техники</th><th>Конкуренты</th><th class='wrap'>Услуги</th><th>Кол-во</th></tr>";tb.innerHTML=TYPES.map(function(t){var inPed=(PED_COVER[t]||[]).length>0;return '<tr><td><b>'+t+'</b></td><td><span class="tag '+(inPed?"yes":"gap")+'">'+(inPed?"есть":"GAP")+'</span></td><td class="wrap">'+(SERV_BY_TYPE[t]||[]).join(", ")+'</td><td>'+(SERV_BY_TYPE[t]||[]).length+'</td></tr>';}).join("");})();
+el("modx_args").innerHTML=MODX_ARGS.map(function(a){return '<p class="arg"><b>'+a[0]+'.</b> <span class="why">'+a[1]+'</span></p>';}).join("");
+el("modx_checklist").innerHTML=CHECK.map(function(c){return '<div class="card" style="border-color:#e3e9f2"><h4>'+c[0]+'</h4><div class="why">'+c[1]+'</div></div>';}).join("");
+(function(){var th=document.querySelector("#maptbl thead"),tb=document.querySelector("#maptbl tbody");th.innerHTML="<tr><th>Понятие</th><th>MODX Revolution</th><th>LeadGen.CMS (ваша)</th></tr>";tb.innerHTML=MAP_ROWS.map(function(r){return "<tr>"+r.map(function(c){return '<td class="wrap">'+esc(c)+'</td>';}).join("")+"</tr>";}).join("");})();
+(function(){var th=document.querySelector("#dstbl thead"),tb=document.querySelector("#dstbl tbody");th.innerHTML="<tr><th>Набор данных</th><th>Тех. код</th><th>Элементов</th><th class='wrap'>Роль</th></tr>";tb.innerHTML=DATASETS.map(function(r){return "<tr>"+r.map(function(c,i){return '<td class="'+(i===3?"wrap":"")+'">'+esc(c)+'</td>';}).join("")+"</tr>";}).join("");})();
+el("anatomy").innerHTML=ANATOMY.map(function(x){return '<li>'+esc(x)+'</li>';}).join("");
+el("mnotes").innerHTML=MNOTES.map(function(x){return '<li>'+esc(x)+'</li>';}).join("");
+</script>
+</body>
+</html>
